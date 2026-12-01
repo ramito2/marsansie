@@ -1,0 +1,832 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --cyan: #66eaff;
+    --purple: #a56bff;
+    --pink: #ff65c9;
+    --white: #f5f2ff;
+    --dark: #03020b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+}
+
+.scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.04);
+    transition:
+        opacity 1.2s ease,
+        transform 1.5s ease,
+        visibility 1.2s;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* INTRO */
+
+#intro {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(32, 30, 95, 0.5), transparent 55%),
+        radial-gradient(ellipse at 20% 20%, rgba(105, 35, 130, 0.2), transparent 45%),
+        #03020b;
+}
+
+#intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 80% 30%, white 99%, transparent),
+        radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 65% 85%, white 99%, transparent);
+    background-size: 250px 250px;
+}
+
+h1, h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+#intro h1 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-shadow:
+        0 0 10px var(--cyan),
+        0 0 30px rgba(102, 234, 255, 0.7),
+        0 0 80px rgba(165, 107, 255, 0.5);
+    margin-bottom: 25px;
+}
+
+#intro h2 {
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: #d7d0f7;
+}
+
+.start-container {
+    position: absolute;
+    bottom: 12%;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#startButton {
+    padding: 19px 48px;
+    background: rgba(15, 15, 40, 0.4);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(102, 234, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: 0.4s ease;
+    animation: pulse 2.5s infinite;
+}
+
+#startButton:hover {
+    background: var(--cyan);
+    color: #03020b;
+    box-shadow: 0 0 45px var(--cyan);
+    transform: scale(1.08);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(102, 234, 255, 0.2); }
+    50% { box-shadow: 0 0 35px rgba(102, 234, 255, 0.65); }
+}
+
+/* OBSERVATORIO */
+
+#observatory {
+    background:
+        radial-gradient(ellipse at 50% 70%, rgba(37, 45, 100, 0.55), transparent 55%),
+        linear-gradient(180deg, #03020b 0%, #10112c 55%, #080713 100%);
+}
+
+#observatory::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background-image:
+        radial-gradient(1px 1px at 15% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 80% 15%, white 99%, transparent),
+        radial-gradient(1px 1px at 65% 35%, white 99%, transparent);
+    background-size: 220px 180px;
+}
+
+.scene-heading {
+    position: absolute;
+    top: 10%;
+    text-align: center;
+    z-index: 3;
+    padding: 0 20px;
+}
+
+.system-label {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.scene-heading h2 {
+    color: white;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 25px rgba(102, 234, 255, 0.7);
+}
+
+.scene-heading p:last-child {
+    margin-top: 15px;
+    color: #c5c4df;
+    font-size: 15px;
+}
+
+/* TELESCOPIO */
+
+.telescope-area {
+    position: absolute;
+    top: 35%;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 700px;
+}
+
+.telescope {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 0 25px rgba(102, 234, 255, 0.25));
+    animation: telescopeFloat 4s ease-in-out infinite;
+}
+
+.telescope-body {
+    position: absolute;
+    top: 48px;
+    left: 30px;
+    width: 165px;
+    height: 65px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #9daac0, #26354d 35%, #101827 70%, #66748b);
+    border: 2px solid #a8c9e8;
+    box-shadow:
+        inset 0 0 15px #101a2d,
+        0 0 18px rgba(102, 234, 255, 0.2);
+}
+
+.telescope-body::after {
+    content: "";
+    position: absolute;
+    left: 45px;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: rgba(102, 234, 255, 0.7);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.telescope-lens {
+    position: absolute;
+    top: 39px;
+    right: 12px;
+    width: 30px;
+    height: 82px;
+    border-radius: 7px;
+    border: 3px solid #b8d9ef;
+    background: linear-gradient(90deg, #0c1930, #6cecff, #162b4c);
+    box-shadow: 0 0 25px rgba(102, 234, 255, 0.6);
+}
+
+.telescope-tripod {
+    position: absolute;
+    top: 105px;
+    left: 105px;
+    width: 12px;
+    height: 90px;
+    background: linear-gradient(90deg, #35435c, #a4b4c9, #25334b);
+    transform: perspective(100px) rotateX(10deg);
+}
+
+.telescope-tripod::before,
+.telescope-tripod::after {
+    content: "";
+    position: absolute;
+    top: 55px;
+    width: 8px;
+    height: 85px;
+    background: linear-gradient(90deg, #29364e, #8495ae);
+    transform-origin: top;
+}
+
+.telescope-tripod::before {
+    transform: rotate(28deg);
+    left: -20px;
+}
+
+.telescope-tripod::after {
+    transform: rotate(-28deg);
+    left: 20px;
+}
+
+@keyframes telescopeFloat {
+    0%, 100% { transform: rotate(-15deg) translateY(0); }
+    50% { transform: rotate(-12deg) translateY(-9px); }
+}
+
+/* BOTONES CINEMATOGRÁFICOS */
+
+.cinema-button {
+    position: absolute;
+    bottom: 9%;
+    z-index: 5;
+    padding: 17px 38px;
+    background: rgba(12, 12, 35, 0.7);
+    border: 1px solid var(--purple);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(165, 107, 255, 0.25);
+    transition: 0.4s ease;
+}
+
+.cinema-button:hover {
+    background: var(--purple);
+    box-shadow: 0 0 45px var(--purple);
+    transform: scale(1.07);
+}
+
+/* GALAXIA */
+
+#galaxyScene {
+    background: #02010a;
+}
+
+#galaxyCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.galaxy-message {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: opacity 2s ease, transform 2s ease, visibility 2s;
+    background: radial-gradient(ellipse at center, rgba(2, 1, 10, 0.25), transparent 70%);
+}
+
+.galaxy-message.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.galaxy-message h2 {
+    color: #fff3c4;
+    font-size: clamp(3rem, 10vw, 7rem);
+    letter-spacing: 0.25em;
+    text-shadow:
+        0 0 12px #fff3c4,
+        0 0 35px #ffcf75,
+        0 0 80px #ff8a4c;
+    margin-bottom: 25px;
+}
+
+.galaxy-message p {
+    color: #fff1dc;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 15px #ffb66d;
+    max-width: 800px;
+    line-height: 1.7;
+}
+
+.galaxy-message .cinema-button {
+    position: relative;
+    bottom: auto;
+    margin-top: 45px;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+    #intro h1 {
+        letter-spacing: 0.12em;
+    }
+
+    .scene-heading {
+        top: 9%;
+    }
+
+    .telescope-area {
+        transform: scale(0.85);
+    }
+
+    .cinema-button {
+        padding: 15px 25px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}#galaxyMessage p {
+    color: #ff00e6 !important;
+    font-weight: 900 !important;
+    text-shadow:
+        0 0 2px #ffffff,
+        0 0 5px #ffffff,
+        0 0 10px #ff00e6,
+        0 0 20px #ff00e6,
+        0 0 40px #ff00e6,
+        0 0 70px #ff00e6,
+        0 0 100px #ff1493 !important;
+    animation: pinkNeon 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pinkNeon {
+    from {
+        filter: brightness(1.2);
+        text-shadow:
+            0 0 5px #ffffff,
+            0 0 15px #ff00e6,
+            0 0 30px #ff00e6,
+            0 0 50px #ff1493;
+    }
+    to {
+        filter: brightness(2);
+        text-shadow:
+            0 0 8px #ffffff,
+            0 0 20px #ff00e6,
+            0 0 45px #ff00e6,
+            0 0 80px #ff1493,
+            0 0 110px #ff1493;
+    }
+}
+
+/* =========================================
+   MENSAJE CONFIDENCIAL DEL CAPITOLIO
+========================================= */
+
+.personal-note-screen {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(ellipse at center, #20252b 0%, #090b0e 75%);
+}
+
+.love-message-window {
+    width: min(94%, 720px);
+    height: min(86vh, 780px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #59616b;
+    border-radius: 5px;
+    background: #11161c;
+    box-shadow: 0 0 45px rgba(0,0,0,.8);
+}
+
+/* CABECERA */
+
+.love-message-topbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    color: #e6e9ed;
+    background: #202831;
+    border-bottom: 2px solid #a92732;
+}
+
+.love-message-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #a92732;
+    color: white;
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.love-message-sender {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.love-message-sender strong {
+    color: #f0f2f4;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.love-message-sender span {
+    color: #9da7b2;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.love-message-status {
+    color: #ff626b;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.love-message-status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #e42c3a;
+    box-shadow: 0 0 8px #e42c3a;
+}
+
+/* ASUNTO */
+
+.love-message-subject {
+    padding: 24px 30px 18px;
+    background: #171d24;
+    color: #e6e9ed;
+}
+
+.love-message-subject > span {
+    color: #d34b55;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.love-message-subject h2 {
+    margin: 10px 0 18px;
+    color: #f0f2f4;
+    font-family: Georgia, serif;
+    font-size: clamp(21px, 4vw, 29px);
+    font-weight: normal;
+}
+
+.love-message-line {
+    height: 1px;
+    background: #424b55;
+}
+
+/* TEXTO Y DESPLAZAMIENTO */
+
+.love-message-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px 35px;
+    background: #11161c;
+    color: #e1e5e9;
+    scrollbar-width: thin;
+    scrollbar-color: #68717b #252c34;
+}
+
+.love-message-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.love-message-scroll::-webkit-scrollbar-track {
+    background: #252c34;
+}
+
+.love-message-scroll::-webkit-scrollbar-thumb {
+    background: #68717b;
+    border-radius: 3px;
+}
+
+.love-message-date {
+    margin-bottom: 28px;
+    text-align: center;
+    color: #a5aeb8;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.love-message-greeting {
+    margin-bottom: 25px;
+    color: #f0f2f4;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.love-message-paragraphs p {
+    margin: 0 0 23px;
+    color: #d9dee4;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.95;
+    text-align: left;
+}
+
+.love-message-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #414a54;
+    color: #aeb7c0;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.love-message-signature strong {
+    color: #e1e5e9;
+    font-size: 21px;
+}
+
+/* BARRA INFERIOR */
+
+.love-message-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 22px;
+    background: #202831;
+    border-top: 1px solid #414a54;
+}
+
+.love-message-bottom > span {
+    color: #9da7b2;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.love-message-exit {
+    padding: 12px 20px;
+    border: 1px solid #b52e39;
+    border-radius: 3px;
+    background: #8d202a;
+    color: white;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.love-message-exit:hover {
+    background: #b52e39;
+    border-color: #e45b64;
+}
+
+@media (max-width: 500px) {
+    .love-message-window {
+        width: 96%;
+        height: 88vh;
+    }
+
+    .love-message-scroll {
+        padding: 20px;
+    }
+
+    .love-message-paragraphs p {
+        font-size: 15px;
+    }
+
+    .love-message-subject {
+        padding: 18px 20px;
+    }
+}/* =========================================
+   FINAL: MI SINSAJO - VERSION COMPACTA
+========================================= */
+
+.ending-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 18px 12px;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(139, 112, 73, 0.13), transparent 55%),
+        linear-gradient(145deg, #090a0d, #121316 55%, #08090b);
+    color: #eee7d9;
+}
+
+.ending-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image:
+        radial-gradient(1px 1px at 15% 20%, #d8c49c 99%, transparent),
+        radial-gradient(1px 1px at 80% 30%, #ffffff 99%, transparent),
+        radial-gradient(2px 2px at 65% 75%, #d8c49c 99%, transparent),
+        radial-gradient(1px 1px at 30% 85%, #ffffff 99%, transparent);
+    background-size: 250px 250px;
+}
+
+.ending-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(164, 135, 85, 0.08), transparent 70%);
+    pointer-events: none;
+}
+
+.ending-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 590px);
+    margin: auto;
+    padding: 28px 30px;
+    text-align: center;
+    border: 1px solid rgba(190, 164, 117, 0.28);
+    background: rgba(15, 16, 18, 0.92);
+    box-shadow: 0 15px 70px rgba(0, 0, 0, 0.55);
+    animation: endingAppear 1.8s ease both;
+}
+
+.ending-title {
+    color: #e8d9bb;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: normal;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+}
+
+.ending-line {
+    width: 65px;
+    height: 1px;
+    margin: 16px auto;
+    background: linear-gradient(90deg, transparent, #b69a68, transparent);
+}
+
+.ending-message {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 22px 0;
+}
+
+.ending-phrase {
+    color: #eee8dd;
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: normal;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.ending-personal {
+    max-width: 470px;
+    margin: 22px auto;
+    color: #c9c2b6;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: 0.1px;
+}
+
+.ending-dedication {
+    display: inline-block;
+    color: #dfc99e;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.ending-footer {
+    margin-top: 27px;
+    color: #e5d2ad;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3.5vw, 29px);
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    text-shadow: 0 0 18px rgba(190, 164, 117, 0.25);
+}
+
+.ending-close {
+    margin-top: 22px;
+    padding: 10px 28px;
+    border: 1px solid rgba(190, 164, 117, 0.55);
+    background: transparent;
+    color: #d9c7a6;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.ending-close:hover {
+    background: rgba(190, 164, 117, 0.13);
+    border-color: #dfc99e;
+    box-shadow: 0 0 22px rgba(190, 164, 117, 0.15);
+}
+
+@keyframes endingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ending-screen {
+        padding: 12px 9px;
+    }
+
+    .ending-content {
+        padding: 24px 17px;
+    }
+
+    .ending-title {
+        letter-spacing: 4px;
+    }
+
+    .ending-message {
+        gap: 11px;
+    }
+
+    .ending-personal {
+        font-size: 12px;
+    }
+
+    .ending-footer {
+        font-size: 23px;
+    }
+}
+
