@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confidencial para Mar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ESCENA 1: INTRODUCCIÓN -->
+    <section id="intro" class="scene active">
+
+        <h1>CONFIDENCIAL</h1>
+        <h2>Hecho única y exclusivamente para Mar</h2>
+
+        <div class="start-container">
+            <button id="startButton">PULSE AQUÍ</button>
+        </div>
+
+    </section>
+
+
+    <!-- ESCENA 2: OBSERVATORIO -->
+    <section id="observatory" class="scene">
+
+        <div class="scene-heading">
+            <p class="system-label">OBSERVATORIO ESPACIAL</p>
+
+            <h2>EL UNIVERSO TE ESPERA</h2>
+
+            <p>Hay algo que merece la pena observar.</p>
+        </div>
+
+        <div class="telescope-area">
+
+            <div class="telescope">
+                <div class="telescope-body"></div>
+                <div class="telescope-lens"></div>
+                <div class="telescope-tripod"></div>
+            </div>
+
+        </div>
+
+        <button id="lookButton" class="cinema-button">
+            MIRAR AL CIELO
+        </button>
+
+    </section>
+
+
+    <!-- ESCENA 3: GALAXIA -->
+    <section id="galaxyScene" class="scene">
+
+        <canvas id="galaxyCanvas"></canvas>
+
+        <div id="galaxyMessage" class="galaxy-message">
+
+            <h2>MAR</h2>
+
+            <p>Las estrellas se pusieron celosas cuando 
+                les dije que tú brillabas más que todas ellas</p>
+
+            <button id="nextSceneButton" class="cinema-button">
+                CONTINUAR
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOTOR 3D -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+    <!-- NUESTRO JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
